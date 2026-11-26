@@ -1,0 +1,13 @@
+{
+  "name": "Saveurs Nomades",
+  "short_name": "Saveurs Nomades",
+  "description": "Le menu du samedi de Saveurs Nomades, cuisine camerounaise faite maison à Éragny (95).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf8e5",
+  "theme_color": "#fdf8e5",
+  "icons": [
+    { "src": "/img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
