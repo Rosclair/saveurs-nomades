@@ -51,7 +51,7 @@ export default function Merci() {
         <span className="sortie mx-auto grid h-20 w-20 place-items-center rounded-full bg-olive text-creme shadow-[0_16px_30px_-16px_rgba(95,106,49,.9)]">
           <Icone nom="check" className="h-10 w-10" />
         </span>
-        <h1 className="mt-6 font-display text-[2.2rem] font-black leading-tight tracking-tight text-brun">Commande {d.reference} prête&nbsp;!</h1>
+        <h1 className="mt-6 font-display text-[2.2rem] font-black leading-tight tracking-tight text-brun">Commande <span className="whitespace-nowrap">{d.reference}</span> prête&nbsp;!</h1>
         <p className="mx-auto mt-3 max-w-md text-[1.08rem] leading-relaxed text-brun-2">
           Dernière étape : envoyez le message sur WhatsApp. Saveurs Nomades vous confirme la commande{d.acompte > 0 ? ' et vous indique comment régler l\'acompte' : ''}.
         </p>
