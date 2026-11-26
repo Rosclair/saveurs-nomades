@@ -84,6 +84,13 @@ function Espace({ session }: { session: Session }) {
   const [dateChoisie, setDateChoisie] = useState<string | null>(null)
   const [alerte, setAlerte] = useState<string | null>(null)
   const rid = useRef<string | null>(null)
+  const decalage = useRef(0)
+  // Les commandes de démonstration suivent toujours le prochain samedi, même des semaines après leur création
+  const ajuster = useCallback((c: Commande): Commande => {
+    if (!c.demo || !decalage.current) return c
+    const j = (iso: string) => new Date(new Date(iso).getTime() + decalage.current * 86_400_000)
+    return { ...c, date_service: j(c.date_service + 'T12:00:00Z').toISOString().slice(0, 10), created_at: j(c.created_at).toISOString(), updated_at: j(c.updated_at).toISOString() }
+  }, [])
 
   const charger = useCallback(async () => {
     const m = maquette()
@@ -106,9 +113,16 @@ function Espace({ session }: { session: Session }) {
     ])
     if (r.data) {
       const resto = r.data as Restaurant
-      setD({ r: { ...resto, config: resto.config ?? {} }, plats: (p.data ?? []) as Plat[], commandes: (c.data ?? []) as Commande[], envies: (e.data ?? []) as Envie[] })
+      const brutes = (c.data ?? []) as Commande[]
+      const demos = brutes.filter(k => k.demo).map(k => k.date_service).sort()
+      const derniere = demos[demos.length - 1]
+      const prochain = prochainService(resto.config ?? {}, new Date()).date
+      decalage.current = derniere && derniere < prochain
+        ? Math.round((Date.parse(prochain) - Date.parse(derniere)) / 86_400_000)
+        : 0
+      setD({ r: { ...resto, config: resto.config ?? {} }, plats: (p.data ?? []) as Plat[], commandes: brutes.map(ajuster), envies: (e.data ?? []) as Envie[] })
     }
-  }, [session.user.id])
+  }, [session.user.id, ajuster])
 
   useEffect(() => { charger() }, [charger])
 
@@ -123,7 +137,7 @@ function Espace({ session }: { session: Session }) {
           setAlerte(`Nouvelle commande ${c.reference} : ${c.nom}`)
           sonner()
         } else if (payload.eventType === 'UPDATE') {
-          const c = payload.new as Commande
+          const c = ajuster(payload.new as Commande)
           setD(x => x ? { ...x, commandes: x.commandes.map(k => k.id === c.id ? c : k) } : x)
         } else if (payload.eventType === 'DELETE') {
           const id = (payload.old as { id: string }).id
