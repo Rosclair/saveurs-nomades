@@ -11,6 +11,7 @@ import '@fontsource/barlow-condensed/latin-800.css'
 import '@fontsource/barlow-condensed/latin-800-italic.css'
 import './index.css'
 import { useChemin } from './lib/route'
+import { enregistrerServiceWorker } from './lib/installation'
 import Accueil from './site/Accueil'
 import Commande from './site/Commande'
 import Merci from './site/Merci'
@@ -26,6 +27,8 @@ function App() {
   if (chemin.startsWith('/merci')) return <Merci />
   return <Accueil />
 }
+
+enregistrerServiceWorker()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

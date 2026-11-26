@@ -5,7 +5,7 @@ import { euros } from '../lib/format'
 export type NomIcone =
   | 'pin' | 'horloge' | 'check' | 'plus' | 'moins' | 'croix' | 'sac' | 'scooter' | 'couronne' | 'coeur' | 'coeur-plein'
   | 'retour' | 'tel' | 'partage' | 'copie' | 'imprimer' | 'feu' | 'feuille' | 'etoile' | 'calendrier' | 'panier'
-  | 'cuillere' | 'fleche' | 'oeil' | 'deconnexion' | 'reglages' | 'liste' | 'marmite' | 'carte' | 'cloche' | 'poubelle' | 'crayon' | 'photo'
+  | 'cuillere' | 'fleche' | 'oeil' | 'deconnexion' | 'reglages' | 'liste' | 'marmite' | 'carte' | 'cloche' | 'poubelle' | 'crayon' | 'photo' | 'installer' | 'partage-ios' | 'points'
 
 export function Icone({ nom, className = 'h-5 w-5' }: { nom: NomIcone; className?: string }) {
   const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
@@ -43,6 +43,9 @@ export function Icone({ nom, className = 'h-5 w-5' }: { nom: NomIcone; className
       {nom === 'cloche' && <g {...p}><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2.2 2.2 0 0 0 4 0" /></g>}
       {nom === 'poubelle' && <g {...p}><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13" /></g>}
       {nom === 'crayon' && <g {...p}><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z" /></g>}
+      {nom === 'installer' && <g {...p}><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M12 7.5v7M9 11.8l3 3 3-3M10.5 18.5h3" /></g>}
+      {nom === 'partage-ios' && <g {...p}><path d="M12 3.5v11M8.5 7L12 3.5 15.5 7" /><path d="M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16" /></g>}
+      {nom === 'points' && <g fill="currentColor"><circle cx="12" cy="5.5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="18.5" r="1.7" /></g>}
       {nom === 'photo' && <g {...p}><rect x="3" y="6" width="18" height="14" rx="2.5" /><circle cx="12" cy="13" r="3.4" /><path d="M8.5 6l1.5-2.5h4L15.5 6" /></g>}
     </svg>
   )

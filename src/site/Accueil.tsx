@@ -2,13 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { lireHistorique } from '../lib/client'
 import { useDonnees } from '../lib/donnees'
 import { dateLongue, duree, euros, heureFr, JOURS, jourMois } from '../lib/format'
-import { menuSemaine } from '../lib/menu'
+import { lignesPanier, menuSemaine } from '../lib/menu'
 import { cleArticle, panier, quantitePlat, usePanier } from '../lib/panier'
 import { prochainService, useMaintenant } from '../lib/semaine'
 import type { Plat, Restaurant } from '../lib/types'
 import { lienWhatsApp, messageDernieresParts, messageQuestion } from '../lib/whatsapp'
 import { AjoutPlat, BarrePanier, Chargement, Entete, Toast } from './Commun'
 import { CommentCommander, Envies, FaitMaison, Pied, Questions, RetraitLivraison } from './Sections'
+import { BanniereInstallation } from './Installation'
 import { Icone, IconeWhatsApp, miniature, Pastille, PhotoPlat, Pinceau, Stepper, Vapeur } from './ui'
 
 export default function Accueil() {
@@ -26,6 +27,7 @@ export default function Accueil() {
     return () => clearTimeout(t)
   }, [donnees])
 
+  const articles = usePanier()
   if (!donnees) return <Chargement erreur={erreur} />
   const { restaurant: r, plats } = donnees
   const menu = menuSemaine(plats)
@@ -44,6 +46,7 @@ export default function Accueil() {
       </main>
       <Pied r={r} />
       <BarrePanier plats={plats} cachee={Boolean(ajout)} />
+      <BanniereInstallation auDessusDuPanier={lignesPanier(articles, plats).nb > 0 && !ajout} />
       {ajout && <AjoutPlat plat={ajout} accompagnements={menu.accompagnements} onFermer={fermerAjout} onAjoute={setToast} />}
       <Toast texte={toast} onFin={finToast} />
     </div>
