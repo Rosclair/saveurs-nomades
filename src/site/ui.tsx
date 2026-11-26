@@ -76,8 +76,8 @@ export function Logo({ clair = false, petit = false }: { clair?: boolean; petit?
       <img src="/img/logo-192.webp" alt="" width={44} height={44}
         className={`${petit ? 'h-9 w-9' : 'h-11 w-11'} shrink-0 rounded-full shadow-[0_2px_10px_-4px_rgba(71,42,22,.5)] ring-1 ${clair ? 'ring-creme/20' : 'ring-brun/10'}`} />
       <span className="leading-none">
-        <span className={`block font-display ${petit ? 'text-[1.02rem]' : 'text-[1.15rem]'} font-black tracking-tight ${clair ? 'text-creme' : 'text-brun'}`}>Saveurs Nomades</span>
-        {!petit && <span className={`mt-1 block text-[0.78rem] font-medium ${clair ? 'text-creme/65' : 'text-brun-3'}`}>Une recette, mille voyages.</span>}
+        <span className={`block whitespace-nowrap font-display ${petit ? 'text-[1.02rem]' : 'text-[1.08rem] sm:text-[1.15rem]'} font-black tracking-tight ${clair ? 'text-creme' : 'text-brun'}`}>Saveurs Nomades</span>
+        {!petit && <span className={`mt-1 hidden whitespace-nowrap text-[0.78rem] font-medium min-[420px]:block ${clair ? 'text-creme/65' : 'text-brun-3'}`}>Une recette, mille voyages.</span>}
       </span>
     </span>
   )
@@ -102,7 +102,7 @@ export function Pinceau({ children, couleur = 'olive', className = '' }: { child
         <path fill={fill} d="M7 13C34 6 86 10 126 7c46-3 104 1 164-1 5 6 6 14 2 22 6 6 4 17-2 23-58 4-128-1-188 3-36 2-66-2-94-1-5-8-2-16-6-22 4-7 0-13 5-18z" />
         <path fill={fill} opacity=".55" d="M2 22c3-1 4 3 1 4zM295 36c3 0 4 3 1 4zM290 52c4 0 5 3 1 3z" />
       </svg>
-      <span className="relative font-cond font-extrabold uppercase leading-none tracking-wide text-creme">{children}</span>
+      <span className="relative whitespace-nowrap font-cond font-extrabold uppercase leading-none tracking-wide text-creme">{children}</span>
     </span>
   )
 }

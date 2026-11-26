@@ -154,7 +154,7 @@ function Plateau({ plats, onChoisir }: { plats: Plat[]; onChoisir: (p: Plat) => 
                 </span>
               )}
             </span>
-            <Pinceau className={`relative -mt-1 ${i === 0 ? 'text-[1.05rem]' : 'text-[0.78rem] sm:text-[0.85rem]'}`}>{p.nom}</Pinceau>
+            <Pinceau className={`relative -mt-1 ${i === 0 ? 'text-[1.05rem]' : 'px-2.5 text-[0.78rem] sm:text-[0.85rem]'}`}>{p.nom}</Pinceau>
           </button>
         )
       })}

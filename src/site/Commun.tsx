@@ -37,7 +37,7 @@ export function Entete({ r, plats }: { r: Restaurant | null; plats: Plat[] }) {
             <a {...lien('/', 'questions')} className="hover:text-terre">Questions</a>
           </nav>
           <a {...lien(nb > 0 ? '/commande' : '/', nb > 0 ? undefined : 'menu')}
-            className="relative inline-flex items-center gap-2 rounded-full bg-brun py-2.5 pl-4 pr-5 text-[0.95rem] font-semibold text-creme shadow-[0_8px_20px_-10px_rgba(71,42,22,.8)] transition hover:bg-terre">
+            className="relative inline-flex shrink-0 items-center gap-2 rounded-full bg-brun py-2.5 pl-3.5 pr-4 text-[0.95rem] font-semibold text-creme sm:pl-4 sm:pr-5 shadow-[0_8px_20px_-10px_rgba(71,42,22,.8)] transition hover:bg-terre">
             <Icone nom="panier" className="h-5 w-5" />
             <span className="hidden sm:inline">Ma commande</span>
             {nb > 0

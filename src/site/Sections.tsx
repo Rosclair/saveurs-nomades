@@ -229,11 +229,11 @@ export function Envies({ plats, onToast }: { plats: Plat[]; onToast: (t: string)
           <h2 className={`${titre2} text-brun`}>Les autres recettes de la maison</h2>
           <p className="mt-3 text-[1.08rem] text-brun-2">Elles reviennent au fil des samedis. Dites-nous lesquelles vous voulez revoir : vos envies aident à composer les prochains menus.</p>
         </div>
-        <ul className="no-scrollbar -mx-5 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3">
+        <ul className="no-scrollbar -mx-5 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {plats.map(p => {
             const fait = reclames.includes(p.id)
             return (
-              <li key={p.id} className="flex w-[14rem] shrink-0 snap-start flex-col rounded-[1.4rem] bg-[#fffdf6] p-3 ring-1 ring-brun/8">
+              <li key={p.id} className="flex w-[14rem] shrink-0 snap-start flex-col rounded-[1.4rem] bg-[#fffdf6] p-3 ring-1 ring-brun/8 lg:w-auto">
                 <PhotoPlat src={p.photo_url} alt={p.nom} className="aspect-[5/4] w-full rounded-2xl" />
                 <p className="mt-3 px-1 font-display text-[1.1rem] font-extrabold leading-snug text-brun">{p.nom}</p>
                 {p.origine && <p className="mt-0.5 flex items-center gap-1 px-1 text-[0.86rem] text-brun-3"><Icone nom="pin" className="h-3.5 w-3.5" />{p.origine}</p>}
